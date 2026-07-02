@@ -1,0 +1,51 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - neurolens_data:/app/data
+      - neurolens_storage:/app/storage
+    environment:
+      - DATABASE_URL=sqlite+aiosqlite:////app/data/neurolens.db
+      - STORAGE_ROOT=/app/storage
+      - EEG_UPLOAD_DIR=/app/storage/eeg
+      - MODELS_DIR=/app/storage/models
+      - CORS_ORIGINS=["http://localhost:3000","http://frontend:3000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:8000/api/v1
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:8000/api/v1
+
+  # Uncomment when migrating to PostgreSQL
+  # db:
+  #   image: postgres:16-alpine
+  #   environment:
+  #     POSTGRES_USER: neurolens
+  #     POSTGRES_PASSWORD: neurolens
+  #     POSTGRES_DB: neurolens
+  #   volumes:
+  #     - postgres_data:/var/lib/postgresql/data
+  #   ports:
+  #     - "5432:5432"
+
+volumes:
+  neurolens_data:
+  neurolens_storage:
+  # postgres_data:

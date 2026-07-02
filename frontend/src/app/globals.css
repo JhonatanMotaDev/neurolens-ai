@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #0a0a0a;
+  --foreground: #ececec;
+  --card: #141414;
+  --accent: #0ea5e9;
+}
+
+body {
+  color: var(--foreground);
+  background: #0a0a0a;
+  min-height: 100vh;
+}
+
+@layer components {
+  .card {
+    @apply rounded-xl border border-white/5 bg-[#141414] p-6 shadow-lg;
+  }
+  .btn-primary {
+    @apply rounded-lg bg-neuro-600 px-4 py-2 font-medium text-white transition hover:bg-neuro-500 disabled:opacity-50;
+  }
+  .btn-secondary {
+    @apply rounded-lg border border-white/10 px-4 py-2 font-medium text-slate-200 transition hover:bg-white/5;
+  }
+  .input {
+    @apply w-full rounded-lg border border-white/10 bg-[#1f1f1f] px-3 py-2 text-slate-100 placeholder:text-slate-500 focus:border-neuro-500 focus:outline-none focus:ring-1 focus:ring-neuro-500;
+  }
+}
